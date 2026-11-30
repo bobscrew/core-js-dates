@@ -81,14 +81,13 @@ function getWeekNumberByDate(date) {
 
 function getNextFridayThe13th(date) {
   const result = new Date(date);
-  result.setDate(1);
-  let found = false;
-  while (!found) {
-    if (result.getDay() === 5 && result.getDate() === 13 && result > date) {
-      found = true;
-    } else {
-      result.setMonth(result.getMonth() + 1);
-    }
+  result.setDate(13);
+  result.setHours(0, 0, 0, 0);
+  if (result <= date) {
+    result.setMonth(result.getMonth() + 1);
+  }
+  while (result.getDay() !== 5) {
+    result.setMonth(result.getMonth() + 1);
   }
   return result;
 }
